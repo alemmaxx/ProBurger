@@ -1,0 +1,11 @@
+<svg viewBox="0 0 560 560" width="560" height="560" xmlns="http://www.w3.org/2000/svg"><rect width="560" height="560" rx="44" fill="#1F2A47"/>
+<path d="M180 132C180 58 380 58 380 132Z" fill="#F28C28"/><g fill="#FFE3C2"><ellipse cx="232" cy="96" rx="9" ry="5"/><ellipse cx="280" cy="82" rx="9" ry="5"/><ellipse cx="328" cy="96" rx="9" ry="5"/><ellipse cx="256" cy="114" rx="9" ry="5"/><ellipse cx="306" cy="114" rx="9" ry="5"/></g>
+<path d="M172 136q13 16 26 0t26 0t26 0t26 0t26 0t26 0t26 0t26 0v12H172z" fill="#3CCB7F"/>
+<path d="M178 146h204l-16 24-18-18-18 18-18-18-18 18-18-18-18 18-18-18-18 18-18-18-16 16z" fill="#FFC20E"/>
+<rect x="176" y="156" width="208" height="30" rx="15" fill="#7A3E1D"/>
+<path d="M176 192h208v6a20 20 0 0 1-20 20H196a20 20 0 0 1-20-20z" fill="#F28C28"/>
+<path d="M398 40 C400 56 404 60 420 62 C404 64 400 68 398 84 C396 68 392 64 376 62 C392 60 396 56 398 40Z" fill="#FFC20E"/>
+<text x="280" y="318" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-weight="700" font-size="104" fill="#FFFFFF">Pro</text>
+<text x="280" y="428" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-weight="700" font-size="100" fill="#F28C28">Burger</text>
+<rect x="158" y="466" width="244" height="54" rx="27" fill="#FFC20E"/>
+<text x="280" y="503" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-weight="700" font-size="28" fill="#1F2A47">by ProKuiz</text></svg>

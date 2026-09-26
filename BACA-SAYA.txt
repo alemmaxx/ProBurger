@@ -1,0 +1,21 @@
+ProBurger by ProKuiz — POS kedai burger (offline)
+=================================================
+
+Isi folder (letak semua dalam repo GitHub baru, contoh: ProBurger):
+  index.html                  -> app (satu fail)
+  icon-192.png, icon-512.png  -> ikon app
+  _logo/                      -> logo (svg/png)
+  .github/workflows/build.yml -> bina APK automatik (sama cara ProPOS)
+
+Cara bina APK:
+ 1. Buat repo baru di GitHub, muat naik semua fail dalam folder ini
+    (pastikan folder .github ikut sekali).
+ 2. Kunci tandatangan: guna kunci yang SAMA macam ProPOS.
+    - Settings > Secrets and variables > Actions > New repository secret
+    - Nama: SIGNING_KEY  | Nilai: sama seperti dalam SIGNING_KEY.txt ProPOS
+    (atau letak fail propos-key.keystore dalam repo ini)
+ 3. Pergi tab Actions > "Build ProBurger APK" > tunggu siap
+    > muat turun artifact "ProBurger-APK".
+
+Kata laluan asal app: prokuiz2026 (boleh tukar di Tetapan).
+Package: com.prokuiz.proburger (tidak bercampur dengan ProPOS).
