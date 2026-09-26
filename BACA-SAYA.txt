@@ -1,21 +1,31 @@
 ProBurger by ProKuiz — POS kedai burger (offline)
 =================================================
 
-Isi folder (letak semua dalam repo GitHub baru, contoh: ProBurger):
+Isi folder (muat naik SEMUA ke repo GitHub, contoh repo: ProBurger):
   index.html                  -> app (satu fail)
   icon-192.png, icon-512.png  -> ikon app
+  proburger-key.keystore      -> KUNCI TANDATANGAN TETAP (sama dengan ProPOS)
   _logo/                      -> logo (svg/png)
-  .github/workflows/build.yml -> bina APK automatik (sama cara ProPOS)
+  .github/workflows/build.yml -> bina APK automatik
+
+PENTING - kunci tandatangan:
+ * proburger-key.keystore membuatkan setiap APK baru boleh terus "Update"
+   di telefon pelanggan (tak perlu uninstall).
+ * JADIKAN REPO GITHUB INI "PRIVATE" (Settings > General > Danger Zone >
+   Change visibility). Sesiapa yang ada fail kunci ini boleh buat APK palsu
+   atas nama app anda.
+ * Simpan salinan fail kunci di Google Drive. JANGAN tukar / padam.
+ * Pilihan: guna GitHub Secret SIGNING_KEY (nilai sama macam ProPOS) - jika
+   secret ada & sah, ia diguna dahulu; jika tidak, fail kunci dalam repo diguna.
 
 Cara bina APK:
- 1. Buat repo baru di GitHub, muat naik semua fail dalam folder ini
-    (pastikan folder .github ikut sekali).
- 2. Kunci tandatangan: guna kunci yang SAMA macam ProPOS.
-    - Settings > Secrets and variables > Actions > New repository secret
-    - Nama: SIGNING_KEY  | Nilai: sama seperti dalam SIGNING_KEY.txt ProPOS
-    (atau letak fail propos-key.keystore dalam repo ini)
- 3. Pergi tab Actions > "Build ProBurger APK" > tunggu siap
+ 1. Muat naik semua fail (fail boleh di root repo ATAU dalam folder ProBurger/).
+    Jika muat naik melalui web GitHub, folder .github kadang-kadang tak ikut:
+    buat fail baru ".github/workflows/build.yml" dan tampal isi build.yml.
+ 2. Tab Actions > "Build ProBurger APK" > Run workflow > tunggu siap
     > muat turun artifact "ProBurger-APK".
+ 3. Nombor versi naik automatik setiap build (1.0.1, 1.0.2 ...), jadi telefon
+    pelanggan akan tunjuk butang "Update".
 
 Kata laluan asal app: prokuiz2026 (boleh tukar di Tetapan).
 Package: com.prokuiz.proburger (tidak bercampur dengan ProPOS).
