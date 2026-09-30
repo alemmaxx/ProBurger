@@ -177,6 +177,7 @@ label.btn{margin:0;color:var(--p)}
 .card .tag{background:#fff}
 .seg2{display:flex;background:#fff;border-radius:14px;padding:4px;margin-bottom:14px;box-shadow:0 3px 0 var(--bd)}
 .seg2 button{flex:1;padding:10px;border-radius:10px;background:none;font-weight:900;color:var(--mut);font-size:14px}
+.seg2.lm button{font-size:12.5px;padding:10px 4px;white-space:nowrap}
 .seg2 button.on{background:var(--p);color:#fff}
 
 /* report */
@@ -267,6 +268,8 @@ label.btn{margin:0;color:var(--p)}
 .devbtn small{display:block;color:var(--mut);font-size:12px}
 .chkrow{display:flex!important;align-items:center;gap:10px;margin:14px 0 0!important;color:var(--tx)!important;font-size:14px!important}
 .chkrow input{width:22px;height:22px;flex:none}
+.logobox{display:flex;gap:10px;align-items:center}.logoprev{flex:1;min-height:70px;background:#fff;border:2px dashed var(--bd);border-radius:14px;display:grid;place-items:center;padding:8px;color:var(--mut);font-size:13px;font-weight:700}.logoprev img{max-width:100%;max-height:110px;image-rendering:pixelated}.logoctl{display:flex;flex-direction:column;gap:8px}
+.receipt .rlogo{text-align:center;margin-bottom:6px}.receipt .rlogo img{max-width:70%;max-height:100px;image-rendering:pixelated}
 .emo{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
 .emo button{font-size:24px;aspect-ratio:1;border-radius:12px;background:var(--bg);border:2px solid transparent}
 .emo button.on{border-color:var(--p);background:#fff}
@@ -285,7 +288,8 @@ label.btn{margin:0;color:var(--p)}
 .npval.sel{border-color:var(--p)}
 .npval.ph{color:#C4B2A6}
 .kbval{text-align:left;font-size:26px}
-.kbval::after{content:'';display:inline-block;width:3px;height:28px;background:var(--p);margin-left:3px;vertical-align:middle;animation:blink 1s steps(1) infinite}
+.kbval{cursor:text;display:flex;flex-wrap:wrap;align-items:center;row-gap:4px}.kbval span{white-space:pre}.kbval .kph{color:#C4B2A6;font-weight:700}
+.kcur{display:inline-block;width:3px;height:30px;background:var(--p);margin:0 1px;border-radius:2px;animation:blink 1s steps(1) infinite;flex:none}
 @keyframes blink{50%{opacity:0}}
 .npgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .npgrid button{height:62px;border-radius:16px;background:var(--bg);font-size:28px;font-weight:900;color:var(--tx);box-shadow:0 4px 0 var(--bd);border:0;font-family:inherit}
@@ -297,6 +301,7 @@ label.btn{margin:0;color:var(--p)}
 .npinfo.bad{background:#FEE4E2;color:#B42318}
 .kbgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
 .kbgrid button{aspect-ratio:1;border-radius:10px;background:var(--bg);font-size:clamp(15px,4.8vw,24px);font-weight:900;color:var(--tx);box-shadow:0 3px 0 var(--bd);border:0;font-family:inherit;padding:0}
+.kbgrid .w1{aspect-ratio:auto;font-size:17px;min-height:clamp(38px,9.4vw,58px)}.kbgrid .w3{grid-column:span 3;aspect-ratio:auto;font-size:14px;min-height:clamp(38px,9.4vw,58px)}
 .kbgrid .w2{grid-column:span 2;aspect-ratio:auto;font-size:15px;min-height:clamp(38px,9.4vw,58px)}
 .kbgrid .w4{grid-column:span 4;aspect-ratio:auto;font-size:14px;min-height:clamp(38px,9.4vw,58px)}
 .kbgrid .fn{color:var(--p)}
@@ -347,7 +352,7 @@ label.btn{margin:0;color:var(--p)}
           </div>
         </div>
         <div class="cust">
-          <div><label data-i="custName">Nama pelanggan *</label><input id="cName" readonly data-kb="name" data-kb-label="Nama Pelanggan" placeholder="Tekan tulis nama" oninput="cart.name=this.value;this.classList.remove('need');saveDraft()"></div>
+          <div><label id="cNameLbl">Nama pelanggan (pilihan)</label><input id="cName" readonly data-kb="name" data-kb-label="Nama Pelanggan" placeholder="Tekan tulis nama" oninput="cart.name=this.value;this.classList.remove('need');saveDraft()"></div>
           <div><label data-i="custPhone">No. telefon</label><input id="cPhone" readonly data-np="tel" data-np-label="No. Telefon (pilihan)" placeholder="(pilihan)" oninput="cart.phone=this.value;saveDraft()"></div>
         </div>
         <div class="citems" id="citems"></div>
@@ -409,6 +414,17 @@ label.btn{margin:0;color:var(--p)}
           <b>🏪 <span data-i="shopInfo">Maklumat Kedai</span></b>
           <label data-i="shopName">Nama kedai</label><input id="stShop" readonly data-kb="text" data-kb-label="Nama kedai">
           <label data-i="shopPhone">No. telefon kedai (resit)</label><input id="stPhone" readonly data-np="tel" data-np-label="No. telefon kedai">
+          <label data-i="shopAddr">Alamat kedai (pilihan)</label><input id="stAddr" readonly data-kb="text" data-kb-label="Alamat kedai" maxlength="140" data-ph="addrPh" placeholder="cth: Lot 12, Jalan Merdeka, 43000 Kajang">
+          <label data-i="shopSst">No. SST / GST (pilihan)</label><input id="stSst" readonly data-kb="text" data-kb-label="No. SST / GST" maxlength="30" data-ph="sstPh" placeholder="cth: W10-1808-32000123">
+          <label data-i="logoTitle">Logo resit (pilihan)</label>
+          <div class="logobox"><div class="logoprev" id="logoPrev"></div>
+            <div class="logoctl"><label class="btn ghost sm">🖼️ <span data-i="upload">Muat naik</span><input type="file" accept="image/*" class="hidden" onchange="uploadLogo(this)"></label>
+            <button class="btn bad sm" onclick="delLogo()">🗑️</button></div></div>
+          <div id="logoTune" class="hidden">
+            <div class="seg2 lm" style="margin:10px 0 4px"><button id="lmLine" onclick="setLogoMode('line')">✏️ <span data-i="lmLine">Garis sahaja</span></button><button id="lmBg" onclick="setLogoMode('bg')">🎨 <span data-i="lmBg">Penuh</span></button><button id="lmLum" onclick="setLogoMode('lum')">🌓 <span data-i="lmLum">Terang / gelap</span></button></div>
+            <label><span data-i="logoThick">Ketebalan logo</span> <b id="logoTv"></b></label><input type="range" id="logoTol" min="10" max="190" step="5" oninput="$('logoTv').textContent=this.value" onchange="retuneLogo()" style="padding:0;border:0">
+            <label class="chkrow"><input type="checkbox" id="logoInv" onchange="retuneLogo()"><span data-i="logoInvert">Terbalikkan hitam / putih</span></label></div>
+          <p class="muted-sm" style="margin-top:6px" data-i="logoHelp"></p>
           <label data-i="footer">Nota bawah resit</label><input id="stFooter" readonly data-kb="text" data-kb-label="Nota bawah resit">
           <label data-i="taxPct">Cukai / SST (%)</label><input id="stTax" type="text" data-np="dec" data-np-label="Cukai / SST (%)" readonly inputmode="none" autocomplete="off">
           <button class="btn full" style="margin-top:14px" onclick="saveSettings()">💾 <span data-i="save">Simpan</span></button>
@@ -416,7 +432,7 @@ label.btn{margin:0;color:var(--p)}
         <div class="card">
           <b>🍔 <span data-i="sellOpt">Tetapan Jualan</span></b>
           <label class="chkrow"><input type="checkbox" id="stQuick" onchange="S.settings.quick=this.checked;save()"><span data-i="quickAdd">Tambah pantas (tekan menu terus masuk troli, tanpa buka pilihan ubahsuai)</span></label>
-          <label class="chkrow"><input type="checkbox" id="stNeedName" onchange="S.settings.needName=this.checked;save()"><span data-i="needNameOpt">Wajib tulis nama pelanggan</span></label>
+          <label class="chkrow"><input type="checkbox" id="stNeedName" onchange="S.settings.needName=this.checked;save();renderCart()"><span data-i="needNameOpt">Wajib tulis nama pelanggan</span></label>
         </div>
         <div class="card">
           <b>🎨 <span data-i="theme">Warna Tema</span></b>
@@ -495,8 +511,8 @@ const KEY  = 'proburger_pos_v1';
 
 /* ===== I18N ===== */
 const L = {
-ms:{lockMsg:'Masukkan kata laluan untuk buka aplikasi',unlock:'Buka 🔓',wrongPass:'Kata laluan salah',clear:'Kosongkan',cancelEdit:'Batal Edit',subtotal:'Jumlah kecil',discount:'Diskaun (RM)',tax:'Cukai',total:'JUMLAH',pay:'Bayar',payNow:'Sekarang',payLater:'Bayar nanti',saveOrder:'Simpan Order',saveChanges:'Simpan Perubahan',items:'item',newOrder:'Order Baru',editOrder:'Edit Order',custName:'Nama pelanggan *',custPhone:'No. telefon',customer:'Pelanggan',phoneShort:'Tel',needCust:'Sila tulis nama pelanggan dulu',orderSaved:'Order disimpan',orderUpdated:'Order dikemaskini',saleDone:'Bayaran berjaya! ✅',emptyCart:'Troli kosong.<br>Tekan menu burger untuk tambah.',noMenu:'Tiada menu. Tambah di tab 📋 Menu.',soldOut:'HABIS',soldOutMsg:'Menu ini habis',orders:'Senarai Order',menuTitle:'Menu & Ubahsuai',menuTab:'Menu',modsTab:'Ubahsuai',add:'Tambah',report:'Laporan Jualan',top:'Menu paling laris',topMods:'Ubahsuai / add-on',trans:'Transaksi',settings:'Tetapan',shopInfo:'Maklumat Kedai',shopName:'Nama kedai',shopPhone:'No. telefon kedai (resit)',footer:'Nota bawah resit',taxPct:'Cukai / SST (%)',save:'Simpan',sellOpt:'Tetapan Jualan',quickAdd:'Tambah pantas (tekan menu terus masuk troli, tanpa buka pilihan ubahsuai)',needNameOpt:'Wajib tulis nama pelanggan',theme:'Warna Tema',themeHelp:'Pilih warna bar atas, butang & menu.',categories:'Kategori Menu',newCat:'Kategori baru',lang:'Bahasa',btPrinter:'Printer Bluetooth',paper:'Saiz kertas',autoPrint:'Cetak resit automatik selepas bayar',kitchenAuto:'Cetak slip dapur automatik bila order masuk',kitchenHelp:'Slip dapur TANPA HARGA — nombor order, nama pelanggan & ubahsuai (cth: TANPA SAYUR) dicetak besar untuk tukang masak.',findPrinter:'Pasang & Cari',testPrint:'Cetak ujian',qrTitle:'QR Pembayaran (DuitNow / TNG)',qrHelp:'Muat naik gambar QR kedai anda. Ia dipaparkan bila pelanggan bayar guna QR.',upload:'Muat naik',autoBak:'Backup Automatik',autoEvery:'Kekerapan backup',bakNow:'Backup sekarang',security:'Keselamatan & Data',dataHelp:'Semua data disimpan dalam telefon ini. Buat backup selalu!',changePass:'Tukar Kata Laluan',backup:'Backup ke telefon',restore:'Restore dari backup',clearOld:'Padam order lebih 90 hari',resetBtn:'Reset semua data',navSell:'Jual',navOrd:'Order',navMenu:'Menu',navRep:'Laporan',navSet:'Tetapan',all:'Semua',todaySales:'Jualan Hari Ini',activeOrd:'Order aktif',cash:'Tunai',card:'Kad',received:'Wang diterima (RM)',recvShort:'Terima',exact:'Tepat',change:'Baki',short:'Kurang',confirm:'Sahkan Bayaran',cancel:'Batal',noQR:'Belum ada QR. Muat naik di Tetapan.',refOpt:'No. rujukan / resit bank (pilihan)',receipt:'Resit',printBt:'Cetak Resit',kitchenBtn:'Slip Dapur',pdfOnly:'Simpan PDF',waSend:'WhatsApp',done:'Selesai',void:'Batalkan order',voided:'DIBATALKAN',voidConfirm:'Batalkan order ini? Ia tidak dikira dalam jualan.',modsPick:'Ubahsuai — tekan untuk pilih',note:'Nota lain (pilihan)',notePh:'cth: potong dua, bakar garing',addToCart:'Tambah',update:'Kemaskini',removeLine:'Buang dari troli',fActive:'🔥 Aktif',fUnpaid:'💸 Belum bayar',fDone:'✅ Diambil hari ini',fToday:'📅 Semua hari ini',stNew:'BARU',stReady:'SIAP',stDone:'DIAMBIL',btnReady:'Siap',btnDone:'Diambil',unpaidTag:'BELUM BAYAR',paidTag:'DAH BAYAR',notPaidYet:'Order ini belum bayar',noOrders:'Tiada order di sini.',markNew:'Tanda belum siap',markReady:'Tanda belum diambil',cancelOrder:'Batal order',replaceCart:'Troli ada item belum disimpan. Ganti dengan order ini?',minShort:'min',justNow:'baru',readyToast:'SIAP! Panggil pelanggan',waReady:'Salam {n}, order {o} anda di {s} dah SIAP 🍔 Sila ambil ya. Terima kasih!',waNew:'Salam {n}, order {o} anda di {s} telah diterima ({t}). Kami maklumkan bila siap. Terima kasih!',editMenu:'Edit Menu',newMenu:'Menu Baru',name:'Nama menu',price:'Harga jual (RM)',cost:'Harga kos (RM)',icon:'Ikon',photo:'Gambar',del:'Padam',delConfirm:'Padam item ini?',saved:'Disimpan ✅',needName:'Isi nama & harga',soldOutOpt:'Habis (tunjuk HABIS di skrin jual)',noCat:'Tiada kategori',catExists:'Kategori sudah ada',catDel:'Padam kategori',modName:'Nama (cth: Tanpa Sayur / Tambah Cheese)',modPrice:'Harga tambahan (RM)',modHelp:'Harga 0 = pilihan "tanpa/kurang" (merah). Lebih 0 = tambahan berbayar (hijau).',editMod:'Edit Ubahsuai',newMod:'Ubahsuai Baru',free:'percuma',noMods:'Tiada pilihan ubahsuai. Tekan ＋ Tambah.',today:'Hari ini',d7:'7 hari',month:'Bulan ini',allTime:'Semua',sales:'Jualan',profit:'Untung kasar',ordersCnt:'Order',avg:'Purata/order',noTx:'Tiada transaksi dalam tempoh ini.',noTop:'Tiada data.',unpaidInfo:'{n} order belum bayar ({t}) — tidak dikira dalam jualan.',byMethod:'Ikut kaedah bayaran',dlExcel:'Muat turun Excel',dlPdf:'Muat turun PDF',chToday:'Jualan hari ini (ikut jam)',chD7:'Jualan 7 hari terakhir',chMonth:'Jualan bulan ini (ikut hari)',chAll:'Jualan 12 bulan terakhir',oldPass:'Kata laluan lama',newPass:'Kata laluan baru',confirmPass:'Sahkan kata laluan baru',passChanged:'Kata laluan ditukar ✅',passShort:'Kata laluan baru minima 4 aksara',passMismatch:'Kata laluan baru tidak sama',enterPass:'Masukkan kata laluan',resetTitle:'Reset Data',resetConfirm:'PADAM SEMUA order, jualan & menu? Tidak boleh undo!',restored:'Data dipulihkan ✅',badFile:'Fail tidak sah',savedTo:'Fail disimpan di',shareOpen:'Kongsi / Buka fail',close:'Tutup',fileReady:'Fail sedia',chooseSave:'Pilih tempat untuk simpan fail (cth: Drive / Fail / WhatsApp).',pressAgain:'Tekan sekali lagi untuk keluar',prConnected:'Disambung',prNotConnected:'Printer belum disambung',prOnlyApk:'Printer Bluetooth hanya berfungsi dalam APK (Android).',prHint:'Printer mesti dipasang (pair) dulu. Tekan ➕ Pasang printer baru, pilih printer anda (PIN biasanya 0000 atau 1234), kemudian kembali ke app & tekan 🔍 Cari semula.',prSearch:'Cari semula',prPair:'Pasang printer baru',prBtOff:'Bluetooth telefon tertutup. Hidupkan dahulu.',prNone:'Tiada peranti Bluetooth yang dipasang.',prConnecting:'Menyambung...',prDisconnect:'Putuskan',printed:'Dicetak',slipFail:'Slip dapur tidak dicetak — semak printer',off:'Tutup',everyH:'Setiap {h} jam',bakStatus:'Backup automatik setiap {h} jam',bakOff:'Backup automatik DITUTUP',bakLast:'Terakhir',bakNext:'Seterusnya',bakWhere:'Lokasi',bakNever:'Belum pernah',bakKeep:'Satu fail sahaja — ditulis semula (override) setiap kali backup. Berjalan bila app dibuka.',bakDone:'Backup automatik disimpan ✅',bakAppStore:'Storan app (browser)',generated:'Dijana',summary:'Ringkasan',date:'Tarikh',time:'Masa',method:'Kaedah',ref:'Rujukan',status:'Status',qtyH:'Kuantiti',amount:'Jumlah',product:'Menu',priceH:'Harga',costH:'Kos',count:'Bil.',orderNo:'NO. ORDER',kitchenSlip:'SLIP DAPUR',edited:'DIUBAH',slipCount:'Jumlah item',paidCap:'DAH BAYAR',unpaidCap:'BELUM BAYAR',space:'JARAK',noOld:'Tiada order lebih 90 hari',oldDeleted:'order lama dipadam',oldConfirm:'Padam {n} order lebih 90 hari? Buat backup dulu.',mods:'Ubahsuai',orderNoH:'No Order',rnoH:'No Resit',sold:'terjual',times:'kali'},
-en:{lockMsg:'Enter password to open the app',unlock:'Unlock 🔓',wrongPass:'Wrong password',clear:'Clear',cancelEdit:'Cancel Edit',subtotal:'Subtotal',discount:'Discount (RM)',tax:'Tax',total:'TOTAL',pay:'Pay',payNow:'Now',payLater:'Pay later',saveOrder:'Save Order',saveChanges:'Save Changes',items:'items',newOrder:'New Order',editOrder:'Edit Order',custName:'Customer name *',custPhone:'Phone no.',customer:'Customer',phoneShort:'Tel',needCust:'Please enter the customer name first',orderSaved:'Order saved',orderUpdated:'Order updated',saleDone:'Payment successful! ✅',emptyCart:'Cart is empty.<br>Tap a burger to add.',noMenu:'No menu yet. Add in the 📋 Menu tab.',soldOut:'SOLD OUT',soldOutMsg:'This item is sold out',orders:'Order List',menuTitle:'Menu & Options',menuTab:'Menu',modsTab:'Options',add:'Add',report:'Sales Report',top:'Best sellers',topMods:'Options / add-ons',trans:'Transactions',settings:'Settings',shopInfo:'Shop Info',shopName:'Shop name',shopPhone:'Shop phone (receipt)',footer:'Receipt footer',taxPct:'Tax / SST (%)',save:'Save',sellOpt:'Selling Options',quickAdd:'Quick add (tap menu goes straight to cart, without options screen)',needNameOpt:'Customer name required',theme:'Theme Colour',themeHelp:'Choose the colour of top bar, buttons & menu.',categories:'Menu Categories',newCat:'New category',lang:'Language',btPrinter:'Bluetooth Printer',paper:'Paper size',autoPrint:'Auto-print receipt after payment',kitchenAuto:'Auto-print kitchen slip when an order comes in',kitchenHelp:'Kitchen slip WITHOUT PRICES — order number, customer name & options (e.g. NO VEGGIES) printed large for the cook.',findPrinter:'Pair & Find',testPrint:'Test print',qrTitle:'Payment QR (DuitNow / TNG)',qrHelp:'Upload your shop QR image. It is shown when customers pay by QR.',upload:'Upload',autoBak:'Auto Backup',autoEvery:'Backup frequency',bakNow:'Backup now',security:'Security & Data',dataHelp:'All data is stored on this device. Back up often!',changePass:'Change Password',backup:'Backup to phone',restore:'Restore from backup',clearOld:'Delete orders older than 90 days',resetBtn:'Reset all data',navSell:'Sell',navOrd:'Orders',navMenu:'Menu',navRep:'Report',navSet:'Settings',all:'All',todaySales:"Today's Sales",activeOrd:'Active orders',cash:'Cash',card:'Card',received:'Cash received (RM)',recvShort:'Received',exact:'Exact',change:'Change',short:'Short',confirm:'Confirm Payment',cancel:'Cancel',noQR:'No QR yet. Upload in Settings.',refOpt:'Reference / bank receipt no. (optional)',receipt:'Receipt',printBt:'Print Receipt',kitchenBtn:'Kitchen Slip',pdfOnly:'Save PDF',waSend:'WhatsApp',done:'Done',void:'Cancel order',voided:'CANCELLED',voidConfirm:'Cancel this order? It will not count as a sale.',modsPick:'Options — tap to choose',note:'Other note (optional)',notePh:'e.g. cut in half, extra crispy',addToCart:'Add',update:'Update',removeLine:'Remove from cart',fActive:'🔥 Active',fUnpaid:'💸 Unpaid',fDone:'✅ Collected today',fToday:'📅 All today',stNew:'NEW',stReady:'READY',stDone:'COLLECTED',btnReady:'Ready',btnDone:'Collected',unpaidTag:'UNPAID',paidTag:'PAID',notPaidYet:'This order is not paid yet',noOrders:'No orders here.',markNew:'Mark as not ready',markReady:'Mark as not collected',cancelOrder:'Cancel order',replaceCart:'Cart has unsaved items. Replace with this order?',minShort:'min',justNow:'now',readyToast:'READY! Call the customer',waReady:'Hi {n}, your order {o} at {s} is READY 🍔 Please collect it. Thank you!',waNew:'Hi {n}, your order {o} at {s} has been received ({t}). We will let you know when it is ready. Thank you!',editMenu:'Edit Menu',newMenu:'New Menu',name:'Menu name',price:'Selling price (RM)',cost:'Cost price (RM)',icon:'Icon',photo:'Photo',del:'Delete',delConfirm:'Delete this item?',saved:'Saved ✅',needName:'Fill in name & price',soldOutOpt:'Sold out (show SOLD OUT on sell screen)',noCat:'No categories',catExists:'Category exists',catDel:'Delete category',modName:'Name (e.g. No Veggies / Add Cheese)',modPrice:'Extra price (RM)',modHelp:'Price 0 = "no/less" option (red). Above 0 = paid add-on (green).',editMod:'Edit Option',newMod:'New Option',free:'free',noMods:'No options yet. Tap ＋ Add.',today:'Today',d7:'7 days',month:'This month',allTime:'All',sales:'Sales',profit:'Gross profit',ordersCnt:'Orders',avg:'Avg/order',noTx:'No transactions in this period.',noTop:'No data.',unpaidInfo:'{n} unpaid orders ({t}) — not counted as sales.',byMethod:'By payment method',dlExcel:'Download Excel',dlPdf:'Download PDF',chToday:'Sales today (by hour)',chD7:'Sales last 7 days',chMonth:'Sales this month (by day)',chAll:'Sales last 12 months',oldPass:'Old password',newPass:'New password',confirmPass:'Confirm new password',passChanged:'Password changed ✅',passShort:'New password must be at least 4 characters',passMismatch:'New passwords do not match',enterPass:'Enter password',resetTitle:'Reset Data',resetConfirm:'DELETE ALL orders, sales & menu? Cannot undo!',restored:'Data restored ✅',badFile:'Invalid file',savedTo:'File saved to',shareOpen:'Share / Open file',close:'Close',fileReady:'File ready',chooseSave:'Choose where to save the file (e.g. Drive / Files / WhatsApp).',pressAgain:'Press again to exit',prConnected:'Connected',prNotConnected:'Printer not connected',prOnlyApk:'Bluetooth printer only works in the APK (Android).',prHint:'Printer must be paired first. Tap ➕ Pair new printer, choose your printer (PIN usually 0000 or 1234), then come back & tap 🔍 Search again.',prSearch:'Search again',prPair:'Pair new printer',prBtOff:'Phone Bluetooth is off. Turn it on first.',prNone:'No paired Bluetooth devices.',prConnecting:'Connecting...',prDisconnect:'Disconnect',printed:'Printed',slipFail:'Kitchen slip not printed — check printer',off:'Off',everyH:'Every {h} hours',bakStatus:'Auto backup every {h} hours',bakOff:'Auto backup is OFF',bakLast:'Last',bakNext:'Next',bakWhere:'Location',bakNever:'Never',bakKeep:'One file only — overwritten on every backup. Runs while app is open.',bakDone:'Auto backup saved ✅',bakAppStore:'App storage (browser)',generated:'Generated',summary:'Summary',date:'Date',time:'Time',method:'Method',ref:'Reference',status:'Status',qtyH:'Qty',amount:'Amount',product:'Menu',priceH:'Price',costH:'Cost',count:'Count',orderNo:'ORDER NO.',kitchenSlip:'KITCHEN SLIP',edited:'EDITED',slipCount:'Total items',paidCap:'PAID',unpaidCap:'UNPAID',space:'SPACE',noOld:'No orders older than 90 days',oldDeleted:'old orders deleted',oldConfirm:'Delete {n} orders older than 90 days? Back up first.',mods:'Options',orderNoH:'Order No',rnoH:'Receipt No',sold:'sold',times:'times'}
+ms:{lockMsg:'Masukkan kata laluan untuk buka aplikasi',unlock:'Buka 🔓',wrongPass:'Kata laluan salah',clear:'Kosongkan',cancelEdit:'Batal Edit',subtotal:'Jumlah kecil',discount:'Diskaun (RM)',tax:'Cukai',total:'JUMLAH',pay:'Bayar',payNow:'Sekarang',payLater:'Bayar nanti',saveOrder:'Simpan Order',saveChanges:'Simpan Perubahan',items:'item',newOrder:'Order Baru',editOrder:'Edit Order',custName:'Nama pelanggan *',custNameOpt:'Nama pelanggan (pilihan)',custPhone:'No. telefon',customer:'Pelanggan',phoneShort:'Tel',needCust:'Sila tulis nama pelanggan dulu',orderSaved:'Order disimpan',orderUpdated:'Order dikemaskini',saleDone:'Bayaran berjaya! ✅',emptyCart:'Troli kosong.<br>Tekan menu burger untuk tambah.',noMenu:'Tiada menu. Tambah di tab 📋 Menu.',soldOut:'HABIS',soldOutMsg:'Menu ini habis',orders:'Senarai Order',menuTitle:'Menu & Ubahsuai',menuTab:'Menu',modsTab:'Ubahsuai',add:'Tambah',report:'Laporan Jualan',top:'Menu paling laris',topMods:'Ubahsuai / add-on',trans:'Transaksi',settings:'Tetapan',shopInfo:'Maklumat Kedai',shopName:'Nama kedai',shopPhone:'No. telefon kedai (resit)',shopAddr:'Alamat kedai (pilihan)',shopSst:'No. SST / GST (pilihan)',addrPh:'cth: Lot 12, Jalan Merdeka, 43000 Kajang',sstPh:'cth: W10-1808-32000123',logoTitle:'Logo resit (pilihan)',logoThick:'Ketebalan logo',lmLine:'Garis sahaja',lmBg:'Penuh',lmLum:'Terang/gelap',logoInvert:'Terbalikkan hitam / putih',logoHelp:'Logo ditukar automatik kepada HITAM PUTIH dan latar belakang (warna) dibuang supaya jelas di printer thermal. Mod Garis sahaja: hanya garisan logo dicetak hitam, isi & latar jadi putih (jimat dakwat & jelas). Cuba juga mod Penuh atau Terang / gelap, dan laras Ketebalan — pilih yang paling jelas dalam pratonton.',noLogo:'Tiada logo',logoNone:'Logo tidak dapat dikesan — cuba gambar lain atau laras Ketebalan',sstLbl:'No. SST',footer:'Nota bawah resit',taxPct:'Cukai / SST (%)',save:'Simpan',sellOpt:'Tetapan Jualan',quickAdd:'Tambah pantas (tekan menu terus masuk troli, tanpa buka pilihan ubahsuai)',needNameOpt:'Wajib tulis nama pelanggan',theme:'Warna Tema',themeHelp:'Pilih warna bar atas, butang & menu.',categories:'Kategori Menu',newCat:'Kategori baru',lang:'Bahasa',btPrinter:'Printer Bluetooth',paper:'Saiz kertas',autoPrint:'Cetak resit automatik selepas bayar',kitchenAuto:'Cetak slip dapur automatik bila order masuk',kitchenHelp:'Slip dapur TANPA HARGA — nombor order, nama pelanggan & ubahsuai (cth: TANPA SAYUR) dicetak besar untuk tukang masak.',findPrinter:'Pasang & Cari',testPrint:'Cetak ujian',qrTitle:'QR Pembayaran (DuitNow / TNG)',qrHelp:'Muat naik gambar QR kedai anda. Ia dipaparkan bila pelanggan bayar guna QR.',upload:'Muat naik',autoBak:'Backup Automatik',autoEvery:'Kekerapan backup',bakNow:'Backup sekarang',security:'Keselamatan & Data',dataHelp:'Semua data disimpan dalam telefon ini. Buat backup selalu!',changePass:'Tukar Kata Laluan',backup:'Backup ke telefon',restore:'Restore dari backup',clearOld:'Padam order lebih 90 hari',resetBtn:'Reset semua data',navSell:'Jual',navOrd:'Order',navMenu:'Menu',navRep:'Laporan',navSet:'Tetapan',all:'Semua',todaySales:'Jualan Hari Ini',activeOrd:'Order aktif',cash:'Tunai',card:'Kad',received:'Wang diterima (RM)',recvShort:'Terima',exact:'Tepat',change:'Baki',short:'Kurang',confirm:'Sahkan Bayaran',cancel:'Batal',noQR:'Belum ada QR. Muat naik di Tetapan.',refOpt:'No. rujukan / resit bank (pilihan)',receipt:'Resit',printBt:'Cetak Resit',kitchenBtn:'Slip Dapur',pdfOnly:'Simpan PDF',waSend:'WhatsApp',done:'Selesai',void:'Batalkan order',voided:'DIBATALKAN',voidConfirm:'Batalkan order ini? Ia tidak dikira dalam jualan.',modsPick:'Ubahsuai — tekan untuk pilih',note:'Nota lain (pilihan)',notePh:'cth: potong dua, bakar garing',addToCart:'Tambah',update:'Kemaskini',removeLine:'Buang dari troli',fActive:'🔥 Aktif',fUnpaid:'💸 Belum bayar',fDone:'✅ Diambil hari ini',fToday:'📅 Semua hari ini',stNew:'BARU',stReady:'SIAP',stDone:'DIAMBIL',btnReady:'Siap',btnDone:'Diambil',unpaidTag:'BELUM BAYAR',paidTag:'DAH BAYAR',notPaidYet:'Order ini belum bayar',noOrders:'Tiada order di sini.',markNew:'Tanda belum siap',markReady:'Tanda belum diambil',cancelOrder:'Batal order',replaceCart:'Troli ada item belum disimpan. Ganti dengan order ini?',minShort:'min',justNow:'baru',readyToast:'SIAP! Panggil pelanggan',waReady:'Salam {n}, order {o} anda di {s} dah SIAP 🍔 Sila ambil ya. Terima kasih!',waNew:'Salam {n}, order {o} anda di {s} telah diterima ({t}). Kami maklumkan bila siap. Terima kasih!',editMenu:'Edit Menu',newMenu:'Menu Baru',name:'Nama menu',price:'Harga jual (RM)',cost:'Harga kos (RM)',icon:'Ikon',photo:'Gambar',del:'Padam',delConfirm:'Padam item ini?',saved:'Disimpan ✅',needName:'Isi nama & harga',soldOutOpt:'Habis (tunjuk HABIS di skrin jual)',noCat:'Tiada kategori',catExists:'Kategori sudah ada',catDel:'Padam kategori',modName:'Nama (cth: Tanpa Sayur / Tambah Cheese)',modPrice:'Harga tambahan (RM)',modHelp:'Harga 0 = pilihan "tanpa/kurang" (merah). Lebih 0 = tambahan berbayar (hijau).',editMod:'Edit Ubahsuai',newMod:'Ubahsuai Baru',free:'percuma',noMods:'Tiada pilihan ubahsuai. Tekan ＋ Tambah.',today:'Hari ini',d7:'7 hari',month:'Bulan ini',allTime:'Semua',sales:'Jualan',profit:'Untung kasar',ordersCnt:'Order',avg:'Purata/order',noTx:'Tiada transaksi dalam tempoh ini.',noTop:'Tiada data.',unpaidInfo:'{n} order belum bayar ({t}) — tidak dikira dalam jualan.',byMethod:'Ikut kaedah bayaran',dlExcel:'Muat turun Excel',dlPdf:'Muat turun PDF',chToday:'Jualan hari ini (ikut jam)',chD7:'Jualan 7 hari terakhir',chMonth:'Jualan bulan ini (ikut hari)',chAll:'Jualan 12 bulan terakhir',oldPass:'Kata laluan lama',newPass:'Kata laluan baru',confirmPass:'Sahkan kata laluan baru',passChanged:'Kata laluan ditukar ✅',passShort:'Kata laluan baru minima 4 aksara',passMismatch:'Kata laluan baru tidak sama',enterPass:'Masukkan kata laluan',resetTitle:'Reset Data',resetConfirm:'PADAM SEMUA order, jualan & menu? Tidak boleh undo!',restored:'Data dipulihkan ✅',badFile:'Fail tidak sah',savedTo:'Fail disimpan di',shareOpen:'Kongsi / Buka fail',close:'Tutup',fileReady:'Fail sedia',chooseSave:'Pilih tempat untuk simpan fail (cth: Drive / Fail / WhatsApp).',pressAgain:'Tekan sekali lagi untuk keluar',prConnected:'Disambung',prNotConnected:'Printer belum disambung',prOnlyApk:'Printer Bluetooth hanya berfungsi dalam APK (Android).',prHint:'Printer mesti dipasang (pair) dulu. Tekan ➕ Pasang printer baru, pilih printer anda (PIN biasanya 0000 atau 1234), kemudian kembali ke app & tekan 🔍 Cari semula.',prSearch:'Cari semula',prPair:'Pasang printer baru',prBtOff:'Bluetooth telefon tertutup. Hidupkan dahulu.',prNone:'Tiada peranti Bluetooth yang dipasang.',prConnecting:'Menyambung...',prDisconnect:'Putuskan',printed:'Dicetak',slipFail:'Slip dapur tidak dicetak — semak printer',off:'Tutup',everyH:'Setiap {h} jam',bakStatus:'Backup automatik setiap {h} jam',bakOff:'Backup automatik DITUTUP',bakLast:'Terakhir',bakNext:'Seterusnya',bakWhere:'Lokasi',bakNever:'Belum pernah',bakKeep:'Satu fail sahaja — ditulis semula (override) setiap kali backup. Berjalan bila app dibuka.',bakDone:'Backup automatik disimpan ✅',bakAppStore:'Storan app (browser)',generated:'Dijana',summary:'Ringkasan',date:'Tarikh',time:'Masa',method:'Kaedah',ref:'Rujukan',status:'Status',qtyH:'Kuantiti',amount:'Jumlah',product:'Menu',priceH:'Harga',costH:'Kos',count:'Bil.',orderNo:'NO. ORDER',kitchenSlip:'SLIP DAPUR',edited:'DIUBAH',slipCount:'Jumlah item',paidCap:'DAH BAYAR',unpaidCap:'BELUM BAYAR',space:'JARAK',noOld:'Tiada order lebih 90 hari',oldDeleted:'order lama dipadam',oldConfirm:'Padam {n} order lebih 90 hari? Buat backup dulu.',mods:'Ubahsuai',orderNoH:'No Order',rnoH:'No Resit',sold:'terjual',times:'kali'},
+en:{lockMsg:'Enter password to open the app',unlock:'Unlock 🔓',wrongPass:'Wrong password',clear:'Clear',cancelEdit:'Cancel Edit',subtotal:'Subtotal',discount:'Discount (RM)',tax:'Tax',total:'TOTAL',pay:'Pay',payNow:'Now',payLater:'Pay later',saveOrder:'Save Order',saveChanges:'Save Changes',items:'items',newOrder:'New Order',editOrder:'Edit Order',custName:'Customer name *',custNameOpt:'Customer name (optional)',custPhone:'Phone no.',customer:'Customer',phoneShort:'Tel',needCust:'Please enter the customer name first',orderSaved:'Order saved',orderUpdated:'Order updated',saleDone:'Payment successful! ✅',emptyCart:'Cart is empty.<br>Tap a burger to add.',noMenu:'No menu yet. Add in the 📋 Menu tab.',soldOut:'SOLD OUT',soldOutMsg:'This item is sold out',orders:'Order List',menuTitle:'Menu & Options',menuTab:'Menu',modsTab:'Options',add:'Add',report:'Sales Report',top:'Best sellers',topMods:'Options / add-ons',trans:'Transactions',settings:'Settings',shopInfo:'Shop Info',shopName:'Shop name',shopPhone:'Shop phone (receipt)',shopAddr:'Shop address (optional)',shopSst:'SST / GST No. (optional)',addrPh:'e.g. Lot 12, Jalan Merdeka, 43000 Kajang',sstPh:'e.g. W10-1808-32000123',logoTitle:'Receipt logo (optional)',logoThick:'Logo thickness',lmLine:'Lines only',lmBg:'Solid',lmLum:'Light / dark',logoInvert:'Invert black / white',logoHelp:'The logo is converted automatically to BLACK & WHITE and the (coloured) background is removed so it prints clearly on thermal printers. Lines only: just the logo outlines print black, fills & background stay white. Also try Solid or Light / dark and adjust Thickness — pick the clearest preview.',noLogo:'No logo',logoNone:'Logo could not be detected — try another image or adjust Thickness',sstLbl:'SST No.',footer:'Receipt footer',taxPct:'Tax / SST (%)',save:'Save',sellOpt:'Selling Options',quickAdd:'Quick add (tap menu goes straight to cart, without options screen)',needNameOpt:'Customer name required',theme:'Theme Colour',themeHelp:'Choose the colour of top bar, buttons & menu.',categories:'Menu Categories',newCat:'New category',lang:'Language',btPrinter:'Bluetooth Printer',paper:'Paper size',autoPrint:'Auto-print receipt after payment',kitchenAuto:'Auto-print kitchen slip when an order comes in',kitchenHelp:'Kitchen slip WITHOUT PRICES — order number, customer name & options (e.g. NO VEGGIES) printed large for the cook.',findPrinter:'Pair & Find',testPrint:'Test print',qrTitle:'Payment QR (DuitNow / TNG)',qrHelp:'Upload your shop QR image. It is shown when customers pay by QR.',upload:'Upload',autoBak:'Auto Backup',autoEvery:'Backup frequency',bakNow:'Backup now',security:'Security & Data',dataHelp:'All data is stored on this device. Back up often!',changePass:'Change Password',backup:'Backup to phone',restore:'Restore from backup',clearOld:'Delete orders older than 90 days',resetBtn:'Reset all data',navSell:'Sell',navOrd:'Orders',navMenu:'Menu',navRep:'Report',navSet:'Settings',all:'All',todaySales:"Today's Sales",activeOrd:'Active orders',cash:'Cash',card:'Card',received:'Cash received (RM)',recvShort:'Received',exact:'Exact',change:'Change',short:'Short',confirm:'Confirm Payment',cancel:'Cancel',noQR:'No QR yet. Upload in Settings.',refOpt:'Reference / bank receipt no. (optional)',receipt:'Receipt',printBt:'Print Receipt',kitchenBtn:'Kitchen Slip',pdfOnly:'Save PDF',waSend:'WhatsApp',done:'Done',void:'Cancel order',voided:'CANCELLED',voidConfirm:'Cancel this order? It will not count as a sale.',modsPick:'Options — tap to choose',note:'Other note (optional)',notePh:'e.g. cut in half, extra crispy',addToCart:'Add',update:'Update',removeLine:'Remove from cart',fActive:'🔥 Active',fUnpaid:'💸 Unpaid',fDone:'✅ Collected today',fToday:'📅 All today',stNew:'NEW',stReady:'READY',stDone:'COLLECTED',btnReady:'Ready',btnDone:'Collected',unpaidTag:'UNPAID',paidTag:'PAID',notPaidYet:'This order is not paid yet',noOrders:'No orders here.',markNew:'Mark as not ready',markReady:'Mark as not collected',cancelOrder:'Cancel order',replaceCart:'Cart has unsaved items. Replace with this order?',minShort:'min',justNow:'now',readyToast:'READY! Call the customer',waReady:'Hi {n}, your order {o} at {s} is READY 🍔 Please collect it. Thank you!',waNew:'Hi {n}, your order {o} at {s} has been received ({t}). We will let you know when it is ready. Thank you!',editMenu:'Edit Menu',newMenu:'New Menu',name:'Menu name',price:'Selling price (RM)',cost:'Cost price (RM)',icon:'Icon',photo:'Photo',del:'Delete',delConfirm:'Delete this item?',saved:'Saved ✅',needName:'Fill in name & price',soldOutOpt:'Sold out (show SOLD OUT on sell screen)',noCat:'No categories',catExists:'Category exists',catDel:'Delete category',modName:'Name (e.g. No Veggies / Add Cheese)',modPrice:'Extra price (RM)',modHelp:'Price 0 = "no/less" option (red). Above 0 = paid add-on (green).',editMod:'Edit Option',newMod:'New Option',free:'free',noMods:'No options yet. Tap ＋ Add.',today:'Today',d7:'7 days',month:'This month',allTime:'All',sales:'Sales',profit:'Gross profit',ordersCnt:'Orders',avg:'Avg/order',noTx:'No transactions in this period.',noTop:'No data.',unpaidInfo:'{n} unpaid orders ({t}) — not counted as sales.',byMethod:'By payment method',dlExcel:'Download Excel',dlPdf:'Download PDF',chToday:'Sales today (by hour)',chD7:'Sales last 7 days',chMonth:'Sales this month (by day)',chAll:'Sales last 12 months',oldPass:'Old password',newPass:'New password',confirmPass:'Confirm new password',passChanged:'Password changed ✅',passShort:'New password must be at least 4 characters',passMismatch:'New passwords do not match',enterPass:'Enter password',resetTitle:'Reset Data',resetConfirm:'DELETE ALL orders, sales & menu? Cannot undo!',restored:'Data restored ✅',badFile:'Invalid file',savedTo:'File saved to',shareOpen:'Share / Open file',close:'Close',fileReady:'File ready',chooseSave:'Choose where to save the file (e.g. Drive / Files / WhatsApp).',pressAgain:'Press again to exit',prConnected:'Connected',prNotConnected:'Printer not connected',prOnlyApk:'Bluetooth printer only works in the APK (Android).',prHint:'Printer must be paired first. Tap ➕ Pair new printer, choose your printer (PIN usually 0000 or 1234), then come back & tap 🔍 Search again.',prSearch:'Search again',prPair:'Pair new printer',prBtOff:'Phone Bluetooth is off. Turn it on first.',prNone:'No paired Bluetooth devices.',prConnecting:'Connecting...',prDisconnect:'Disconnect',printed:'Printed',slipFail:'Kitchen slip not printed — check printer',off:'Off',everyH:'Every {h} hours',bakStatus:'Auto backup every {h} hours',bakOff:'Auto backup is OFF',bakLast:'Last',bakNext:'Next',bakWhere:'Location',bakNever:'Never',bakKeep:'One file only — overwritten on every backup. Runs while app is open.',bakDone:'Auto backup saved ✅',bakAppStore:'App storage (browser)',generated:'Generated',summary:'Summary',date:'Date',time:'Time',method:'Method',ref:'Reference',status:'Status',qtyH:'Qty',amount:'Amount',product:'Menu',priceH:'Price',costH:'Cost',count:'Count',orderNo:'ORDER NO.',kitchenSlip:'KITCHEN SLIP',edited:'EDITED',slipCount:'Total items',paidCap:'PAID',unpaidCap:'UNPAID',space:'SPACE',noOld:'No orders older than 90 days',oldDeleted:'old orders deleted',oldConfirm:'Delete {n} orders older than 90 days? Back up first.',mods:'Options',orderNoH:'Order No',rnoH:'Receipt No',sold:'sold',times:'times'}
 };
 const t = k => (L[S.settings.lang]||L.ms)[k] ?? k;
 
@@ -518,7 +534,7 @@ function def(){
   const M=(name,price,cost,cat,emoji)=>({id:uid(),name,price,cost,cat,emoji,img:'',out:false});
   const D=(name,price)=>({id:uid(),name,price});
   return {
-    settings:{shop:'ProBurger',phone:'',footer:'Terima kasih! Datang lagi 🍔',tax:0,lang:'ms',qr:'',pass:PASS,theme:'#EA580C',autoBak:6,paper:58,printer:null,chart:'bar',autoPrint:false,kitchenAuto:false,quick:false,needName:true},
+    settings:{shop:'ProBurger',phone:'',footer:'Terima kasih! Datang lagi 🍔',tax:0,lang:'ms',qr:'',pass:PASS,theme:'#EA580C',autoBak:6,paper:58,printer:null,chart:'bar',autoPrint:false,kitchenAuto:false,quick:false,needName:false,nameOpt:1},
     cats:['Burger','Oblong','Lain-lain','Minuman'],
     menu:[M('Burger Ayam',4.5,2,'Burger','🍔'),M('Burger Daging',5,2.3,'Burger','🍔'),M('Burger Ayam Special',6.5,3,'Burger','🍔'),M('Burger Daging Special',7,3.3,'Burger','🍔'),
           M('Burger Kambing',8,4,'Burger','🍔'),M('Burger Ikan',6,2.8,'Burger','🐟'),M('Burger Double',9,4.5,'Burger','🍔'),
@@ -530,7 +546,7 @@ function def(){
   };
 }
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
-function normalize(d){const s=Object.assign(def(),d);['menu','mods','orders','cats'].forEach(k=>{if(!Array.isArray(s[k]))s[k]=[]});if(!s.day)s.day={k:'',n:0};s.settings=Object.assign(def().settings,d.settings||{});if(!s.settings.pass)s.settings.pass=PASS;return s}
+function normalize(d){const s=Object.assign(def(),d);['menu','mods','orders','cats'].forEach(k=>{if(!Array.isArray(s[k]))s[k]=[]});if(!s.day)s.day={k:'',n:0};s.settings=Object.assign(def().settings,d.settings||{});if(!s.settings.pass)s.settings.pass=PASS;if(!(d.settings||{}).nameOpt){s.settings.needName=false;s.settings.nameOpt=1}return s}
 function load(){
   try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.menu&&d.orders)return normalize(d)}catch(e){}
   return def();
@@ -728,6 +744,7 @@ function renderCart(){
   const eo=cart.editId&&O(cart.editId);if(cart.editId&&!eo)cart.editId=null;
   $('cartTitle').innerHTML=eo?`✏️ ${t('editOrder')} ${ono(eo.no)}`:`🛒 ${t('newOrder')}`;
   $('clearBtn').textContent=eo?t('cancelEdit'):t('clear');
+  $('cNameLbl').textContent=S.settings.needName?t('custName'):t('custNameOpt');
   $('citems').innerHTML=cart.items.length?cart.items.map((c,i)=>`<div class="ci">
     <div class="info" onclick="editLine(${i})"><b>${esc(c.name)}</b>${modsHTML(c)}<small>${RM(unit(c))} · ✏️</small></div>
     <div class="qty"><button onclick="chQty(${i},-1)">−</button><span>${c.qty}</span><button onclick="chQty(${i},1)">+</button></div>
@@ -852,7 +869,7 @@ const taxLbl=o=>t('tax')+' ('+(+o.taxPct||0)+'%)';
 function receiptHTML(o){
   const st=S.settings;
   return `<div class="receipt">
-    <div class="c big">${esc(st.shop)}</div>${st.phone?`<div class="c">Tel: ${esc(st.phone)}</div>`:''}
+    ${st.logo?`<div class="rlogo"><img src="${st.logo}"></div>`:''}<div class="c big">${esc(st.shop)}</div>${st.addr?`<div class="c">${esc(st.addr)}</div>`:''}${st.phone?`<div class="c">Tel: ${esc(st.phone)}</div>`:''}${st.sstNo?`<div class="c">${t('sstLbl')}: ${esc(st.sstNo)}</div>`:''}
     <hr><div class="c">${t('orderNo')}</div><div class="c huge">${ono(o.no)}</div><hr>
     ${o.rno?`<div class="l"><span>${o.rno}</span><span>${dstr(o.pt)}</span></div>`:`<div class="l"><span></span><span>${dstr(o.t)}</span></div>`}
     <div class="l"><span>${t('customer')}</span><span>${esc(o.name)}</span></div>${o.phone?`<div class="l"><span>${t('phoneShort')}</span><span>${esc(o.phone)}</span></div>`:''}
@@ -1242,9 +1259,12 @@ function exportPDF(){
 }
 function receiptPDF(o){
   const W=164,m=10,modN=o.items.reduce((a,i)=>a+(i.mods||[]).length+(i.note?1:0),0);
-  const H=190+o.items.length*24+modN*11+((o.disc?1:0)+(o.tax?1:0)+(o.ref?1:0)+(o.void?1:0)+(o.phone?1:0)+(o.method==='cash'?1:0))*13,pdf=PDF(W,H).page();let y=22;
+  const H=226+o.items.length*24+modN*11+((o.disc?1:0)+(o.tax?1:0)+(o.ref?1:0)+(o.void?1:0)+(o.phone?1:0)+(o.method==='cash'?1:0))*13,pdf=PDF(W,H).page();let y=22;
   const lr=(a,b,bold=false,sz=8)=>{pdf.text(m,y,a,sz,bold).text(W-m,y,b,sz,bold,undefined,'right');y+=13};
-  pdf.text(W/2,y,fit(S.settings.shop,W-2*m,11,true),11,true,undefined,'center');y+=10;pdf.line(m,y,W-m,y,'0.5 0.5 0.5',.5,true);y+=13;
+  pdf.text(W/2,y,fit(S.settings.shop,W-2*m,11,true),11,true,undefined,'center');y+=11;
+  if(S.settings.addr){pdf.text(W/2,y,fit(S.settings.addr,W-2*m,7),7,false,undefined,'center');y+=10}
+  if(S.settings.phone){pdf.text(W/2,y,'Tel: '+S.settings.phone,7,false,undefined,'center');y+=10}
+  if(S.settings.sstNo){pdf.text(W/2,y,t('sstLbl')+': '+S.settings.sstNo,7,false,undefined,'center');y+=10}pdf.line(m,y,W-m,y,'0.5 0.5 0.5',.5,true);y+=13;
   pdf.text(W/2,y,t('orderNo'),7,false,undefined,'center');y+=18;pdf.text(W/2,y,ono(o.no),18,true,undefined,'center');y+=10;pdf.line(m,y,W-m,y,'0.5 0.5 0.5',.5,true);y+=13;
   lr(o.rno||'',dstr(o.pt||o.t));lr(t('customer'),fit(o.name,90,8));if(o.phone)lr(t('phoneShort'),o.phone);if(o.void){pdf.text(W/2,y,'*** '+t('voided')+' ***',9,true,undefined,'center');y+=13}
   pdf.line(m,y-6,W-m,y-6,'0.5 0.5 0.5',.5,true);y+=4;
@@ -1384,7 +1404,8 @@ function escBuilder(W){
 }
 function escposReceipt(o){
   const W=(+S.settings.paper===80)?48:32,b=escBuilder(W),st=S.settings;
-  b.center().big(true).line(ascii(st.shop).slice(0,W/2)).big(false);if(st.phone)b.line('Tel: '+st.phone);
+  logoEsc(b);
+  b.center().big(true).line(ascii(st.shop).slice(0,W/2)).big(false);if(st.addr)b.wrap(st.addr);if(st.phone)b.line('Tel: '+st.phone);if(st.sstNo)b.line(t('sstLbl')+': '+ascii(st.sstNo));
   b.dash().line(t('orderNo')).big(true).line(ono(o.no)).big(false).left().dash();
   b.lr(o.rno||'',dstr(o.pt||o.t)).lr(t('customer'),ascii(o.name).slice(0,W-12));if(o.phone)b.lr(t('phoneShort'),o.phone);
   if(o.void)b.center().bold(true).line('*** '+t('voided')+' ***').bold(false).left();
@@ -1409,17 +1430,78 @@ function kitchenBytes(o,edited){
 
 /* ===== SETTINGS ===== */
 function renderSettings(){
-  const s=S.settings;$('stShop').value=s.shop;$('stPhone').value=s.phone||'';$('stFooter').value=s.footer;$('stTax').value=s.tax;
+  const s=S.settings;$('stShop').value=s.shop;$('stPhone').value=s.phone||'';$('stAddr').value=s.addr||'';$('stSst').value=s.sstNo||'';renderLogo();$('stFooter').value=s.footer;$('stTax').value=s.tax;
   $('qrPrev').src=s.qr||'';$('qrPrev').classList.toggle('hidden',!s.qr);
   $('lgMs').classList.toggle('on',s.lang==='ms');$('lgEn').classList.toggle('on',s.lang==='en');
-  $('stQuick').checked=!!s.quick;$('stNeedName').checked=s.needName!==false;$('stAutoPrint').checked=!!s.autoPrint;$('stKitchen').checked=!!s.kitchenAuto;
+  $('stQuick').checked=!!s.quick;$('stNeedName').checked=!!s.needName;$('stAutoPrint').checked=!!s.autoPrint;$('stKitchen').checked=!!s.kitchenAuto;
   renderCatSettings();renderThemes();renderAutoInfo();renderPrinterStatus();$('stPaper').value=String(s.paper||58);
 }
 function saveSettings(){
-  Object.assign(S.settings,{shop:$('stShop').value.trim()||'ProBurger',phone:$('stPhone').value.trim(),footer:$('stFooter').value.trim(),tax:Math.max(0,+String($('stTax').value).replace(',','.')||0)});
+  Object.assign(S.settings,{shop:$('stShop').value.trim()||'ProBurger',phone:$('stPhone').value.trim(),addr:$('stAddr').value.trim(),sstNo:$('stSst').value.trim(),footer:$('stFooter').value.trim(),tax:Math.max(0,+String($('stTax').value).replace(',','.')||0)});
   save();toast(t('saved'));render();
 }
 function setLang(l){S.settings.lang=l;save();render()}
+/* ---- LOGO RESIT (hitam putih, buang latar) ---- */
+function renderLogo(){const s=S.settings;$('logoPrev').innerHTML=s.logo?`<img src="${s.logo}">`:t('noLogo');$('logoTune').classList.toggle('hidden',!s.logoSrc);
+  const v=s.logoLv||100;$('logoTol').value=v;$('logoTv').textContent=v;
+  $('lmLine').classList.toggle('on',(s.logoMode||'line')==='line');$('lmBg').classList.toggle('on',s.logoMode==='bg');$('lmLum').classList.toggle('on',s.logoMode==='lum');$('logoInv').checked=!!s.logoInv}
+function uploadLogo(inp){const f=inp.files[0];if(!f)return;
+  const fr=new FileReader();fr.onload=e=>{const im=new Image();im.onload=()=>{
+    const sc=Math.min(1,600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*sc));c.height=Math.max(1,Math.round(im.height*sc));
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+    S.settings.logoSrc=c.toDataURL('image/png');retuneLogo()};im.src=e.target.result};fr.readAsDataURL(f);inp.value=''}
+function delLogo(){Object.assign(S.settings,{logo:'',logoSrc:'',logoBits:'',logoWB:0,logoH:0});save();renderLogo()}
+function setLogoMode(m){S.settings.logoMode=m;retuneLogo()}
+function retuneLogo(){const s=S.settings;if(!s.logoSrc)return;s.logoLv=+$('logoTol').value||s.logoLv||100;s.logoInv=$('logoInv').checked;
+  monoLogo(s.logoSrc,s.logoMode||'line',s.logoLv,!!s.logoInv,r=>{if(!r){toast('⚠️ '+t('logoNone'));s.logo='';s.logoBits='';}else Object.assign(s,r);save();renderLogo()})}
+function monoLogo(src,mode,lv,inv,cb){
+  const im=new Image();im.onload=()=>{
+    const MW=384,MH=170,w=im.width,h=im.height;
+    const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0);
+    const p=x.getImageData(0,0,w,h).data,N=w*h,blk=new Uint8Array(N),lum=new Float32Array(N);
+    for(let i=0;i<N;i++)lum[i]=.299*p[i*4]+.587*p[i*4+1]+.114*p[i*4+2];
+    if(mode==='line'){
+      // GARIS SAHAJA: kesan sempadan warna -> garis hitam, isi & latar jadi putih
+      const T=55,dd=(a,b)=>Math.sqrt((p[a]-p[b])**2+(p[a+1]-p[b+1])**2+(p[a+2]-p[b+2])**2),e=new Uint8Array(N);
+      for(let Y=0;Y<h-1;Y++)for(let X=0;X<w-1;X++){const i=Y*w+X;if(dd(i*4,(i+1)*4)>T||dd(i*4,(i+w)*4)>T)e[i]=1}
+      const sc0=Math.min(1,MW/w,MH/h),r=Math.max(0,Math.round((lv-40)/50)+Math.round(1/sc0)-1);
+      for(let Y=0;Y<h;Y++)for(let X=0;X<w;X++){if(!e[Y*w+X])continue;for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const yy=Y+dy,xx=X+dx;if(yy>=0&&yy<h&&xx>=0&&xx<w)blk[yy*w+xx]=1}}
+    }else if(mode==='lum'){
+      // Otsu: ambang terang/gelap automatik
+      const hist=new Array(256).fill(0);for(let i=0;i<N;i++)hist[lum[i]|0]++;
+      let sum=0;for(let i=0;i<256;i++)sum+=i*hist[i];let sB=0,wB=0,best=0,thr=128;
+      for(let i=0;i<256;i++){wB+=hist[i];if(!wB)continue;const wF=N-wB;if(!wF)break;sB+=i*hist[i];const mB=sB/wB,mF=(sum-sB)/wF,v=wB*wF*(mB-mF)**2;if(v>best){best=v;thr=i}}
+      thr=Math.max(1,Math.min(254,thr+(lv-100)));
+      for(let i=0;i<N;i++)blk[i]=lum[i]<=thr?1:0;
+    }else{
+      // warna latar = warna paling kerap di tepi gambar; semua bukan-latar = hitam
+      const cnt={};const add=i=>{const k=(p[i]>>4)+','+(p[i+1]>>4)+','+(p[i+2]>>4);cnt[k]=(cnt[k]||0)+1};
+      for(let X=0;X<w;X++){add(X*4);add(((h-1)*w+X)*4)}for(let Y=0;Y<h;Y++){add(Y*w*4);add((Y*w+w-1)*4)}
+      const bk=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0][0].split(',').map(v=>v*16+8),tol=Math.max(8,200-lv);
+      for(let i=0;i<N;i++){const r=p[i*4],g=p[i*4+1],b=p[i*4+2];blk[i]=Math.sqrt((r-bk[0])**2+(g-bk[1])**2+(b-bk[2])**2)>tol?1:0}
+    }
+    if(inv)for(let i=0;i<N;i++)blk[i]^=1;
+    let x0=w,y0=h,x1=-1,y1=-1;
+    for(let Y=0;Y<h;Y++)for(let X=0;X<w;X++)if(blk[Y*w+X]){if(X<x0)x0=X;if(X>x1)x1=X;if(Y<y0)y0=Y;if(Y>y1)y1=Y}
+    if(x1<0){cb(null);return}
+    const cw=x1-x0+1,ch=y1-y0+1,sc=Math.min(1,MW/cw,MH/ch),ow=Math.max(1,Math.round(cw*sc)),oh=Math.max(1,Math.round(ch*sc));
+    const o=document.createElement('canvas');o.width=ow;o.height=oh;const ox=o.getContext('2d'),od=ox.createImageData(ow,oh);
+    const wb=Math.ceil(ow/8),bits=new Uint8Array(wb*oh);
+    for(let Y=0;Y<oh;Y++)for(let X=0;X<ow;X++){
+      const sx0=x0+Math.floor(X/sc),sy0=y0+Math.floor(Y/sc),sx1=Math.min(x1+1,Math.max(sx0+1,x0+Math.floor((X+1)/sc))),sy1=Math.min(y1+1,Math.max(sy0+1,y0+Math.floor((Y+1)/sc)));let n=0,k=0;
+      for(let yy=sy0;yy<sy1;yy++)for(let xx=sx0;xx<sx1;xx++){n++;k+=blk[yy*w+xx]}
+      const on=mode==='line'?k>0:(n&&k*2>=n),i=(Y*ow+X)*4;od.data[i]=od.data[i+1]=od.data[i+2]=on?0:255;od.data[i+3]=255;
+      if(on)bits[Y*wb+(X>>3)]|=0x80>>(X&7)}
+    ox.putImageData(od,0,0);
+    cb({logo:o.toDataURL('image/png'),logoBits:toB64(bits),logoWB:wb,logoH:oh});
+  };im.src=src;
+}
+function logoEsc(b){const s=S.settings;if(!s.logoBits||!s.logoWB)return;
+  const bin=atob(s.logoBits),wb=s.logoWB,h=s.logoH;b.center();
+  for(let y0=0;y0<h;y0+=64){const n=Math.min(64,h-y0),arr=[0x1D,0x76,0x30,0x00,wb&255,wb>>8,n&255,n>>8];
+    for(let i=y0*wb;i<(y0+n)*wb;i++)arr.push(bin.charCodeAt(i));b.raw(...arr)}
+  b.raw(10);
+}
 function uploadQR(inp){const f=inp.files[0];if(!f)return;resizeImg(f,600,d=>{S.settings.qr=d;save();renderSettings();toast(t('saved'))});inp.value=''}
 function backup(){saveFile('ProBurger-Backup-'+fstamp()+'.json',JSON.stringify(S),'application/json')}
 function restore(inp){
@@ -1473,42 +1555,54 @@ function resetAll(){
     if(/^[0-9]$/.test(k))key(k);else if(k==='.'||k===',')key('.');else if(k==='Backspace')key('B');else if(k==='Delete')key('C');else if(k==='Enter'||k==='Escape')close();else return;e.preventDefault()},true);
 })();
 
-/* ===== PAPAN HURUF PETAK (untuk nama, nota, kata laluan) ===== */
+/* ===== PAPAN HURUF PETAK (untuk nama, nota, kata laluan) — dengan kursor boleh gerak ===== */
 (function(){
-  var kb,val,lab,grid,eye,target=null,shift='Aa',showPw=false;
+  var kb,val,lab,grid,eye,target=null,shift='Aa',showPw=false,cur=0;
   var ROWS=['1234567890','QWERTYUIOP','ASDFGHJKL-','ZXCVBNM.,@'];
   function build(){
     kb=document.createElement('div');kb.className='np nphide';
     kb.innerHTML='<div class="npbox wide"><div class="nphead"><span id="kbLab"></span><button type="button" data-k="{EYE}" id="kbEye">👁</button><button type="button" data-k="{X}">✕</button></div><div class="npval kbval" id="kbVal"></div><div class="kbgrid" id="kbGrid"></div></div>';
     document.body.appendChild(kb);val=kb.querySelector('#kbVal');lab=kb.querySelector('#kbLab');grid=kb.querySelector('#kbGrid');eye=kb.querySelector('#kbEye');
     kb.addEventListener('click',function(e){if(e.target===kb){close(false);return}var b=e.target.closest('button[data-k]');if(!b)return;e.preventDefault();key(b.getAttribute('data-k'));try{navigator.vibrate&&navigator.vibrate(8)}catch(x){}});
+    // tekan pada huruf dalam paparan = alih kursor ke situ
+    val.addEventListener('click',function(e){if(!target)return;var sp=e.target.closest('span[data-i]'),v=target.value||'';
+      if(sp){var i=+sp.getAttribute('data-i'),r=sp.getBoundingClientRect();cur=e.clientX>r.left+r.width/2?i+1:i}else cur=v.length;
+      render()});
   }
   function isPass(){return target&&target.getAttribute('data-kb')==='pass'}
-  function upper(){var v=target.value||'';return shift==='ABC'||(shift==='Aa'&&(v===''||/\s$/.test(v)))}
+  function upper(){var v=target.value||'',pre=v.slice(0,cur);return shift==='ABC'||(shift==='Aa'&&(pre===''||/\s$/.test(pre)))}
   function render(){
-    var v=target.value||'',u=upper();
-    val.textContent=v?(isPass()&&!showPw?v.replace(/./g,'•'):v):(target.placeholder||'');val.classList.toggle('ph',!v);
+    var v=target.value||'',u=upper();if(cur>v.length)cur=v.length;if(cur<0)cur=0;
+    var CUR='<i class="kcur"></i>';
+    if(!v)val.innerHTML=CUR+'<span class="kph">'+esc(target.placeholder||'')+'</span>';
+    else{var h='';for(var i=0;i<v.length;i++){if(i===cur)h+=CUR;var ch=isPass()&&!showPw?'•':v[i];h+='<span data-i="'+i+'">'+(ch===' '?'&nbsp;':esc(ch))+'</span>'}if(cur===v.length)h+=CUR;val.innerHTML=h}
+    val.classList.toggle('ph',!v);
     eye.style.display=isPass()?'':'none';
     grid.innerHTML=ROWS.map(function(r){return r.split('').map(function(c){var ch=/[A-Z]/.test(c)?(u?c:c.toLowerCase()):c;return '<button type="button" data-k="'+ch+'">'+ch+'</button>'}).join('')}).join('')+
-      '<button type="button" class="w2 fn" data-k="{SH}">'+shift+'</button><button type="button" class="w4 fn" data-k="{SP}">'+(typeof t==='function'?t('space'):'SPACE')+'</button><button type="button" class="w2 fn" data-k="{BK}">⌫</button><button type="button" class="w2 ok" data-k="{OK}">✓ OK</button>';
+      '<button type="button" class="w1 fn" data-k="{SH}">'+shift+'</button><button type="button" class="w1 fn" data-k="{L}">◀</button><button type="button" class="w3 fn" data-k="{SP}">'+(typeof t==='function'?t('space'):'SPACE')+'</button><button type="button" class="w1 fn" data-k="{R}">▶</button><button type="button" class="w2 fn" data-k="{BK}">⌫</button><button type="button" class="w2 ok" data-k="{OK}">✓ OK</button>';
   }
-  function set(v){target.value=v;target.dispatchEvent(new Event('input',{bubbles:true}));render()}
+  function set(v,c){target.value=v;cur=c;target.dispatchEvent(new Event('input',{bubbles:true}));render()}
   function key(k){
     if(!target)return;
     if(k==='{OK}'){close(false);return}if(k==='{X}'){close(true);return}
     if(k==='{EYE}'){showPw=!showPw;render();return}
     if(k==='{SH}'){shift={Aa:'ABC',ABC:'abc',abc:'Aa'}[shift];render();return}
     var v=target.value||'',max=+(target.getAttribute('maxlength')||0)||40;
-    if(k==='{BK}'){set(v.slice(0,-1));return}
+    if(k==='{L}'){cur=Math.max(0,cur-1);render();return}
+    if(k==='{R}'){cur=Math.min(v.length,cur+1);render();return}
+    if(k==='{BK}'){if(cur>0)set(v.slice(0,cur-1)+v.slice(cur),cur-1);return}
+    if(k==='{DEL}'){if(cur<v.length)set(v.slice(0,cur)+v.slice(cur+1),cur);return}
     if(v.length>=max)return;
-    set(v+(k==='{SP}'?' ':k));
+    var ch=k==='{SP}'?' ':k;set(v.slice(0,cur)+ch+v.slice(cur),cur+1);
   }
-  function show(inp){if(window.npOpen&&npOpen())npClose();if(!kb)build();target=inp;showPw=false;shift=isPass()?'abc':'Aa';lab.textContent=inp.getAttribute('data-kb-label')||'';render();kb.classList.remove('nphide')}
+  function show(inp){if(window.npOpen&&npOpen())npClose();if(!kb)build();target=inp;showPw=false;shift=isPass()?'abc':'Aa';cur=(inp.value||'').length;lab.textContent=inp.getAttribute('data-kb-label')||'';render();kb.classList.remove('nphide')}
   function close(cancel){if(!kb||!target)return;kb.classList.add('nphide');var tg=target;target=null;if(!cancel)tg.dispatchEvent(new Event('change',{bubbles:true}))}
   window.kbShow=show;window.kbClose=close;window.kbOpen=function(){return !!target};
   document.addEventListener('click',function(e){var i=e.target&&e.target.closest&&e.target.closest('input[data-kb]');if(i){e.preventDefault();try{i.blur()}catch(x){}show(i)}},true);
   document.addEventListener('keydown',function(e){if(!target)return;var k=e.key;
-    if(k==='Enter'){key('{OK}')}else if(k==='Escape'){key('{X}')}else if(k==='Backspace'){key('{BK}')}else if(k===' '){key('{SP}')}else if(k.length===1){var v=target.value||'',max=+(target.getAttribute('maxlength')||0)||40;if(v.length<max)set(v+k)}else return;e.preventDefault()},true);
+    if(k==='Enter')key('{OK}');else if(k==='Escape')key('{X}');else if(k==='Backspace')key('{BK}');else if(k==='Delete')key('{DEL}');
+    else if(k==='ArrowLeft')key('{L}');else if(k==='ArrowRight')key('{R}');else if(k==='Home'){cur=0;render()}else if(k==='End'){cur=(target.value||'').length;render()}
+    else if(k===' ')key('{SP}');else if(k.length===1)key(k);else return;e.preventDefault()},true);
 })();
 
 /* ===== INIT ===== */
